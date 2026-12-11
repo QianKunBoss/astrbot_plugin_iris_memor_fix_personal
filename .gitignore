@@ -236,3 +236,4 @@ pnpm-debug.log*
 *.local
 AGENTS.md
 CLAUDE.md
+/.workbuddy
