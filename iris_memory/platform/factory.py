@@ -38,7 +38,7 @@ logger = get_logger("platform.factory")
 # 平台适配器注册表
 # ============================================================================
 
-# 平台类型枚举值 -> 适配器类的映射（None 表示待实现，降级到 GenericAdapter）
+# 平台类型枚举值 -> 适配器类的映射（None 表示已注册但暂无专用适配器，降级到 GenericAdapter）
 _ADAPTER_REGISTRY: dict[str, type[PlatformAdapter] | None] = {
     "aiocqhttp": OneBot11Adapter,  # QQ 个人号（OneBot11）
     "qq_official": QQOfficialAdapter,  # QQ 官方机器人（AstrBot 4.x 协议名）
@@ -116,7 +116,7 @@ def get_adapter(event: "AstrMessageEvent") -> PlatformAdapter:
 
     adapter_class = _ADAPTER_REGISTRY[platform_key]
     if adapter_class is None:
-        # 平台已注册但适配器尚未实现（如 qq_official），降级到通用适配器
+        # 平台已在注册表中显式保留但暂无专用适配器，降级到通用适配器
         # 而非抛异常——否则钩子链无 try/except 兜底，每条消息都会崩溃。
         logger.warning(f"平台 {platform_type} 的适配器尚未实现，使用通用适配器降级。")
         with _ADAPTER_LOCK:

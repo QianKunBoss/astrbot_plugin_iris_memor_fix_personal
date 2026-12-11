@@ -209,8 +209,8 @@ __marimo__/
 # Project specific - Data files (generated at runtime)
 /data/
 
-# Docs
-/docs/
+# Docs（项目文档需纳入版本控制，README 依赖 docs/ 下的指南）
+# /docs/  -- 不再忽略；若需忽略自动生成的文档请改用具体路径
 
 # Docker
 docker/**/*.log

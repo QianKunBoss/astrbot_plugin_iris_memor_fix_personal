@@ -3,6 +3,24 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **项目文档配套**：补齐 `docs/MIGRATION.md`（v2→v3 迁移指南）与 `docs/PERSONA_EVOLUTION.md`（人格自学习迭代指南），修复 README 中长期存在的文档断链；从 `.gitignore` 放行 `/docs/`，使文档可纳入版本控制。
+- **许可证**：补入 AGPL-3.0 全文 `LICENSE`，与 README 声明一致。
+- **CI**：新增 `.github/workflows/ci.yml`，Python 3.12 + pytest，push/PR 自动运行全量测试。
+
+### Changed
+
+- 重写 `.github/copilot-instructions.md` 与 `tests/README.md`，对齐 v3.x 实际架构（FAISS + SQLite、iris_memory 分包组件、Dashboard 托管 Web），移除旧版 ChromaDB / services/modules / ConfigStore 等幽灵引用；测试统计更新为实际的 139 文件。
+- 清理 `platform/factory.py` 中「qq_official 待实现」的过时注释（该适配器已于 v3.1.0 实现）。
+- `.zcode/plans/` 增加 README 标注历史计划归档状态，避免误读为待办。
+
+### Fixed
+
+- `_conf_schema.json` 中 L2 记忆库描述由「ChromaDB」更正为「FAISS + SQLite」。
+
 ## [3.3.0] - 2026-11-10
 
 ### ⚠️ 注意
